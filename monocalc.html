@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf8" />
+<title>モノポリー電卓</title>
+<!--meta name="viewport" content="user-scalable=yes,width=device-width" /-->
+<meta name="viewport" content="width=480; height=device-height; minimum-scale=0.6667; maximum-scale=1; user-scalable=no;" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="keywords" content="モノポリー,電卓,資産計算,評価額" />
+<meta name="description" content="ボードゲーム「モノポリー」の資産計算用ウェブアプリ。持っている土地と建物の数をタップすると評価額が表示されます。" />
+<link rel="stylesheet" href="monocalc.css" />
+<script src="//code.jquery.com/jquery-1.9.1.js"></script>
+<script src="monocalc.js"></script>
+</head>
+<body>
+<h1><span>Monopoly Calc</span></h1>
+<p>ボードゲーム「モノポリー」の資産計算用ウェブアプリです。持っている土地と建物の数をタップすると、末尾に評価額が表示されます。</p>
+<table>
+	<tr class="tit">
+		<th colspan="2">物件名</th>
+		<th>抵当・所有・家の数</th>
+		<th>評価額</th>
+	</tr>
+	<tr id="dp1" class="dp">
+		<td class="hd"></td>
+		<th>地中海通り</th>
+		<td class="buttonset">
+			<a href="#" id="dp1m">抵</a><a href="#" id="dp1b">0</a><a href="#" id="dp11">1</a><a href="#" id="dp12">2</a><a href="#" id="dp13">3</a><a href="#" id="dp14">4</a><a href="#" id="dp15">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="dp2" class="dp">
+		<td class="hd"></td>
+		<th>バルティック通り</th>
+		<td class="buttonset">
+			<a href="#" id="dp2m">抵</a><a href="#" id="dp2b">0</a><a href="#" id="dp21">1</a><a href="#" id="dp22">2</a><a href="#" id="dp23">3</a><a href="#" id="dp24">4</a><a href="#" id="dp25">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="lb1" class="lb">
+		<td class="hd"></td>
+		<th>オリエンタル通り</th>
+		<td class="buttonset">
+			<a href="#" id="lb1m">抵</a><a href="#" id="lb1b">0</a><a href="#" id="lb11">1</a><a href="#" id="lb12">2</a><a href="#" id="lb13">3</a><a href="#" id="lb14">4</a><a href="#" id="lb15">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="lb2" class="lb">
+		<td class="hd"></td>
+		<th>バーモント通り</th>
+		<td class="buttonset">
+			<a href="#" id="lb2m">抵</a><a href="#" id="lb2b">0</a><a href="#" id="lb21">1</a><a href="#" id="lb22">2</a><a href="#" id="lb23">3</a><a href="#" id="lb24">4</a><a href="#" id="lb25">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="lb3" class="lb">
+		<td class="hd"></td>
+		<th>コネチカット通り</th>
+		<td class="buttonset">
+			<a href="#" id="lb3m">抵</a><a href="#" id="lb3b">0</a><a href="#" id="lb31">1</a><a href="#" id="lb32">2</a><a href="#" id="lb33">3</a><a href="#" id="lb34">4</a><a href="#" id="lb35">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+</table>
+<table>
+	<tr id="lp1" class="lp">
+		<td class="hd"></td>
+		<th>セントチャールズプレース</th>
+		<td class="buttonset">
+			<a href="#" id="lp1m">抵</a><a href="#" id="lp1b">0</a><a href="#" id="lp11">1</a><a href="#" id="lp12">2</a><a href="#" id="lp13">3</a><a href="#" id="lp14">4</a><a href="#" id="lp15">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="lp2" class="lp">
+		<td class="hd"></td>
+		<th>ステーツ通り</th>
+		<td class="buttonset">
+			<a href="#" id="lp2m">抵</a><a href="#" id="lp2b">0</a><a href="#" id="lp21">1</a><a href="#" id="lp22">2</a><a href="#" id="lp23">3</a><a href="#" id="lp24">4</a><a href="#" id="lp25">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="lp3" class="lp">
+		<td class="hd"></td>
+		<th>バージニア通り</th>
+		<td class="buttonset">
+			<a href="#" id="lp3m">抵</a><a href="#" id="lp3b">0</a><a href="#" id="lp31">1</a><a href="#" id="lp32">2</a><a href="#" id="lp33">3</a><a href="#" id="lp34">4</a><a href="#" id="lp35">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="o1" class="o">
+		<td class="hd"></td>
+		<th>セントジェームスプレース</th>
+		<td class="buttonset">
+			<a href="#" id="o1m">抵</a><a href="#" id="o1b">0</a><a href="#" id="o11">1</a><a href="#" id="o12">2</a><a href="#" id="o13">3</a><a href="#" id="o14">4</a><a href="#" id="o15">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="o2" class="o">
+		<td class="hd"></td>
+		<th>テネシー通り</th>
+		<td class="buttonset">
+			<a href="#" id="o2m">抵</a><a href="#" id="o2b">0</a><a href="#" id="o21">1</a><a href="#" id="o22">2</a><a href="#" id="o23">3</a><a href="#" id="o24">4</a><a href="#" id="o25">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="o3" class="o">
+		<td class="hd"></td>
+		<th>ニューヨーク通り</th>
+		<td class="buttonset">
+			<a href="#" id="o3m">抵</a><a href="#" id="o3b">0</a><a href="#" id="o31">1</a><a href="#" id="o32">2</a><a href="#" id="o33">3</a><a href="#" id="o34">4</a><a href="#" id="o35">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+</table>
+<table>
+	<tr id="r1" class="r">
+		<td class="hd"></td>
+		<th>ケンタッキー通り</th>
+		<td class="buttonset">
+			<a href="#" id="r1m">抵</a><a href="#" id="r1b">0</a><a href="#" id="r11">1</a><a href="#" id="r12">2</a><a href="#" id="r13">3</a><a href="#" id="r14">4</a><a href="#" id="r15">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="r2" class="r">
+		<td class="hd"></td>
+		<th>インディアナ通り</th>
+		<td class="buttonset">
+			<a href="#" id="r2m">抵</a><a href="#" id="r2b">0</a><a href="#" id="r21">1</a><a href="#" id="r22">2</a><a href="#" id="r23">3</a><a href="#" id="r24">4</a><a href="#" id="r25">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="r3" class="r">
+		<td class="hd"></td>
+		<th>イリノイ通り</th>
+		<td class="buttonset">
+			<a href="#" id="r3m">抵</a><a href="#" id="r3b">0</a><a href="#" id="r31">1</a><a href="#" id="r32">2</a><a href="#" id="r33">3</a><a href="#" id="r34">4</a><a href="#" id="r35">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="y1" class="y">
+		<td class="hd"></td>
+		<th>アトランティック通り</th>
+		<td class="buttonset">
+			<a href="#" id="y1m">抵</a><a href="#" id="y1b">0</a><a href="#" id="y11">1</a><a href="#" id="y12">2</a><a href="#" id="y13">3</a><a href="#" id="y14">4</a><a href="#" id="y15">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="y2" class="y">
+		<td class="hd"></td>
+		<th>ベントノール通り</th>
+		<td class="buttonset">
+			<a href="#" id="y2m">抵</a><a href="#" id="y2b">0</a><a href="#" id="y21">1</a><a href="#" id="y22">2</a><a href="#" id="y23">3</a><a href="#" id="y24">4</a><a href="#" id="y25">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="y3" class="y">
+		<td class="hd"></td>
+		<th>マービンガーデン</th>
+		<td class="buttonset">
+			<a href="#" id="y3m">抵</a><a href="#" id="y3b">0</a><a href="#" id="y31">1</a><a href="#" id="y32">2</a><a href="#" id="y33">3</a><a href="#" id="y34">4</a><a href="#" id="y35">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+</table>
+<table>
+	<tr id="g1" class="g">
+		<td class="hd"></td>
+		<th>パシフィック通り</th>
+		<td class="buttonset">
+			<a href="#" id="g1m">抵</a><a href="#" id="g1b">0</a><a href="#" id="g11">1</a><a href="#" id="g12">2</a><a href="#" id="g13">3</a><a href="#" id="g14">4</a><a href="#" id="g15">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="g2" class="g">
+		<td class="hd"></td>
+		<th>ノースキャロライナ通り</th>
+		<td class="buttonset">
+			<a href="#" id="g2m">抵</a><a href="#" id="g2b">0</a><a href="#" id="g21">1</a><a href="#" id="g22">2</a><a href="#" id="g23">3</a><a href="#" id="g24">4</a><a href="#" id="g25">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="g3" class="g">
+		<td class="hd"></td>
+		<th>ペンシルバニア通り</th>
+		<td class="buttonset">
+			<a href="#" id="g3m">抵</a><a href="#" id="g3b">0</a><a href="#" id="g31">1</a><a href="#" id="g32">2</a><a href="#" id="g33">3</a><a href="#" id="g34">4</a><a href="#" id="g35">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="db1" class="db">
+		<td class="hd"></td>
+		<th>パークプレース</th>
+		<td class="buttonset">
+			<a href="#" id="db1m">抵</a><a href="#" id="db1b">0</a><a href="#" id="db11">1</a><a href="#" id="db12">2</a><a href="#" id="db13">3</a><a href="#" id="db14">4</a><a href="#" id="db15">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="db2" class="db">
+		<td class="hd"></td>
+		<th>ボードウォーク</th>
+		<td class="buttonset">
+			<a href="#" id="db2m">抵</a><a href="#" id="db2b">0</a><a href="#" id="db21">1</a><a href="#" id="db22">2</a><a href="#" id="db23">3</a><a href="#" id="db24">4</a><a href="#" id="db25">H</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+</table>
+<table>
+	<tr id="t1" class="t">
+		<td class="hd"></td>
+		<th>リーディング鉄道</th>
+		<td class="buttonset">
+			<a href="#" id="t1m">抵</a><a href="#" id="t1b">0</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="t2" class="t">
+		<td class="hd"></td>
+		<th>ペンシルバニア鉄道</th>
+		<td class="buttonset">
+			<a href="#" id="t2m">抵</a><a href="#" id="t2b">0</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="t3" class="t">
+		<td class="hd"></td>
+		<th>Ｂ＆Ｏ鉄道</th>
+		<td class="buttonset">
+			<a href="#" id="t3m">抵</a><a href="#" id="t3b">0</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="t4" class="t">
+		<td class="hd"></td>
+		<th>ショートライン鉄道</th>
+		<td class="buttonset">
+			<a href="#" id="t4m">抵</a><a href="#" id="t4b">0</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="e1" class="e">
+		<td class="hd"></td>
+		<th>電力会社</th>
+		<td class="buttonset">
+			<a href="#" id="e1m">抵</a><a href="#" id="e1b">0</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+	<tr id="e2" class="e">
+		<td class="hd"></td>
+		<th>水道会社</th>
+		<td class="buttonset">
+			<a href="#" id="e2m">抵</a><a href="#" id="e2b">0</a>
+		</td>
+		<td class="price"></td>
+	</tr>
+</table>
+<table>
+	<tr class="tit">
+		<th>現金</th>
+		<td id="money" class="total"><input type="tel" width="5" style="text-align:right" value="" /><input type="button" id="money_submit" value="決定" /></td>
+	</tr>
+	<tr class="tit">
+		<th>土地</th>
+		<td id="rand" class="total"></td>
+	</tr>
+	<tr class="tit">
+		<th>建物</th>
+		<td id="build" class="total"></td>
+	</tr>
+	<tr class="tit">
+		<th>合計資産</th>
+		<td id="total" class="total"></td>
+	</tr>
+</table>
+<p><input type="button" id="btn_reset" value="リセット" /></p>
+<p id="footer">LogoDesign by endesign (thanx!)<br>
+<a href="/tool/">orange-factory.com</a></p>
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+var pageTracker = _gat._getTracker("UA-1933919-1");
+pageTracker._trackPageview();
+</script>
+</body>
+</html>

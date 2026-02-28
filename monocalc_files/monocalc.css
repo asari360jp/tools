@@ -1,0 +1,103 @@
+* {
+	font-size: 14px;
+	margin: 0;
+	padding: 0;
+}
+body {
+	font-family: "Hiragino Kaku Gothic ProN", Helvetica sans-serif;
+	font-weight: normal;
+	color: #222;
+}
+header{
+	padding: 10px;
+	background: #ccc;
+	background-image: -webkit-gradient(linear, left top, left bottom, from(#ccc), to(#999));
+}
+h1{
+	background:url(MonopolyCalc.gif) no-repeat;
+	margin: 10px auto;
+	width:260px;
+	height: 40px;
+}
+h1 span {
+	visibility: hidden;
+}
+.hd {
+	width:.5em;
+}
+.dp .hd, .dp .buttonset a.active, .dp.active th {background-color:#89593C;}
+.lb .hd, .lb .buttonset a.active, .lb.active th {background-color:#D8EFFA;}
+.lp .hd, .lp .buttonset a.active, .lp.active th {background-color:#BE2191;}
+.o .hd, .o .buttonset a.active, .o.active th {background-color:#DFB053;}
+.r .hd, .r .buttonset a.active, .r.active th {background-color:#B71E27;}
+.y .hd, .y .buttonset a.active, .y.active th {background-color:#EEFC74;}
+.g .hd, .g .buttonset a.active, .g.active th {background-color:#38C668;}
+.db .hd, .db .buttonset a.active, .db.active th {background-color:#426ADC;}
+.t .hd, .t .buttonset a.active, .t.active th {background-color:#ccc;}
+.e .hd, .e .buttonset a.active, .e.active th {background-color:#f0f0f0;}
+table {
+	border-collapse: collapse;
+	margin: 2px auto;
+	width: 420px;
+}
+tr {
+	color:#ccc;
+}
+tr.active {
+	color:#000;
+}
+tr.tit {
+	color:#000;
+}
+tr.tit th {
+	background: #f0f0f0;
+	cursor: auto;
+}
+td, th {
+	border:solid 1px #999;
+	padding: 1px 2px;
+}
+th {
+	font-weight: normal;
+	cursor: pointer;
+}
+.buttonset {
+	white-space:none;
+	padding: 0;
+	width: 182px;
+}
+.buttonset a {
+	display: block;
+	float:left;
+	padding: 6px 5px;
+	margin: 1px;
+	text-align:center;
+	width: 14px;
+	height: 14px;
+	text-decoration:none;
+	background: #f0f0f0;
+	color: #999;
+}
+.buttonset a.active{
+	color: #000;
+}
+.price {
+	text-align:right;
+	width:50px;
+}
+.total {
+	text-align:right;
+	width:226px;
+}
+p {
+	width: 420px;
+	margin: 2px auto;
+}
+#footer {
+	width: 420px;
+	margin: 20px auto;
+	padding: 10px;
+	font-size: 12px;
+	border-top: solid 1px #999;
+	color: #999;
+}
