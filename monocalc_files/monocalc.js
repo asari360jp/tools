@@ -94,7 +94,7 @@ function button_click() {
 }
 // 数字をカンマつき文字列にして返す。6ケタまで専用の簡易版。
 function comma(num) {
-	return '$' + num.toString().replace(reg_comma, ",$&");
+	return 'M' + num.toString().replace(reg_comma, ",$&");
 }
 // 土地・建物評価額を返す。グローバル変数で簡略化。
 function price() {
